@@ -34,69 +34,6 @@ const checks: [string, string, boolean][] = [
   ['"total_gbp" is a number between 0.5 and 10000', 'All 250 values are in range.', true],
 ];
 
-const C = {
-  bg: '#07121b',
-  card: '#0c1722',
-  line: '#1d3a4d',
-  ink: '#e8f1f5',
-  mute: '#9bb',
-  cyan: '#38d6e6',
-  red: '#ff8a8a',
-  green: '#6ee7a8',
-  amber: '#f5c451',
-};
-
-const card = { border: `1px solid ${C.line}`, borderRadius: 12, padding: '22px 22px 26px', background: C.card, marginTop: 20 } as const;
-const h2 = { fontSize: 22, lineHeight: 1.2, margin: '0 0 12px' } as const;
-const p = { margin: '0 0 12px', lineHeight: 1.6 } as const;
-
-function Pill({ ok }: { ok: boolean }) {
-  return (
-    <span
-      style={{
-        flex: 'none',
-        border: `1px solid ${ok ? C.green : C.red}`,
-        color: ok ? C.green : C.red,
-        borderRadius: 999,
-        padding: '2px 12px',
-        fontSize: 13,
-        fontWeight: 700,
-      }}
-
-export const metadata: Metadata = {
-  title: 'Proofline | Proof a delivered file is right | AI Solutions',
-  description:
-    'Give Proofline a file and a list of checks. In a fraction of a second it shows what passed, what failed and where, and issues a receipt with the file fingerprint.',
-};
-
-const steps = [
-  'Write down what "finished" means for a job: the columns, the row count, which values must be unique, which can never be empty, what a valid date or price looks like.',
-  'Someone, or an AI agent, delivers the file.',
-  'Drop the file into Proofline. It runs every check in a fraction of a second.',
-  'You get a receipt: each check marked pass or fail, with the exact rows that failed.',
-  'Only the failures go to a person. Everything else is already settled.',
-];
-
-const results = [
-  { n: 1, name: 'Duplicate order number', detail: 'ORD-0121 appears twice (rows 121 and 122).', caught: true },
-  { n: 2, name: 'Empty email', detail: 'Row 57 has no email, so it also fails the email format check.', caught: true },
-  { n: 3, name: 'Impossible date', detail: 'Row 88 says 31/11/2026: wrong format and not a real date.', caught: true },
-  { n: 4, name: 'Absurd quantity', detail: 'Row 150 orders 999 units; the rule is 1 to 20.', caught: true },
-  { n: 5, name: 'Wrong total', detail: 'Row 200 total is off by £10 but still inside the allowed range.', caught: false },
-];
-
-const checks: [string, string, boolean][] = [
-  ['CSV has the columns: order_id, customer, email, order_date, qty, unit_price_gbp, total_gbp', 'All 7 columns are present.', true],
-  ['CSV has exactly 250 data rows (header not counted)', 'Found 250 data rows.', true],
-  ['Every value in "order_id" is unique', '1 duplicate value: "ORD-0121" x2.', false],
-  ['No empty cells in "email"', '1 empty cell, first in data row 57.', false],
-  ['Every value in "email" matches an email pattern', '1 value does not match: "".', false],
-  ['Every value in "order_date" matches YYYY-MM-DD', '1 value does not match: "31/11/2026" (row 88).', false],
-  ['"qty" is a number between 1 and 20', '1 value out of range: 999 (row 150).', false],
-  ['"unit_price_gbp" is a number between 0.5 and 500', 'All 250 values are in range.', true],
-  ['"total_gbp" is a number between 0.5 and 10000', 'All 250 values are in range.', true],
-];
-
 const stats: [string, string][] = [
   ['4 of 5', 'planted mistakes caught'],
   ['9 of 9', 'checks passed on the clean file'],
