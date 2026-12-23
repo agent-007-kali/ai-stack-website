@@ -4,12 +4,12 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "A Personalised Voice Message from Santa",
-  description: "A £5 personalised Santa voice message, delivered on WhatsApp. 23 December 2026 only.",
+  description: "A £5 personalised Santa voice message, delivered on WhatsApp. Orders close at midnight on Christmas Eve.",
   alternates: { canonical: "/santamessage" },
   robots: { index: false, follow: false },
   openGraph: {
     title: "A Personalised Voice Message from Santa",
-    description: "£5 · Delivered on WhatsApp within an hour · 23 December only",
+    description: "£5 · Delivered on WhatsApp within an hour · Tonight and Christmas Eve",
     url: "/santamessage",
     siteName: "Santa Messages",
     type: "website",
@@ -81,7 +81,7 @@ function NorthPole() {
 }
 
 export default function SantaPage() {
-  const inSeason = Date.now() < Date.parse("2026-12-24T00:00:00Z");
+  const inSeason = Date.now() < Date.parse("2026-12-25T00:00:00Z");
   const channel = process.env.SANTA_WHATSAPP_LINK;
   const match = channel?.match(/^https:\/\/wa\.me\/(44)(\d{4})(\d{6})\?text=Santa\+message\+order$/);
   const orderable = inSeason && match;
@@ -95,10 +95,10 @@ export default function SantaPage() {
             <h1 id="santa-heading">A personalised voice message from Santa</h1>
             <p className="sm-lede">A little North Pole magic, made just for your child.</p>
             {orderable ? <>
-              <div className="sm-offer"><span className="sm-price">£5</span><span className="sm-orders">23 December only · Within the hour</span></div>
+              <div className="sm-offer"><span className="sm-price">£5</span><span className="sm-orders">Ends Christmas Eve at midnight · Within the hour</span></div>
               <a className="sm-cta" href={channel} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✉</span> Order on WhatsApp</a>
               <p className="sm-note">+{match[1]} {match[2]} {match[3]}</p>
-            </> : <p className="sm-orders">{inSeason ? "Orders are currently unavailable." : "Orders for 23 December 2026 are now closed."}</p>}
+            </> : <p className="sm-orders">{inSeason ? "Orders are currently unavailable." : "Christmas Eve orders are now closed."}</p>}
           </div>
           <div className="sm-art"><NorthPole /></div>
         </section>
@@ -106,7 +106,7 @@ export default function SantaPage() {
           <section className="sm-card"><div className="sm-tag">From the North Pole</div><h2>What Santa says</h2><p>Santa says your child’s name, mentions what they love or something they’ve been brilliant at this year, and gives them a gentle reminder to get to bed early.</p></section>
           {orderable && <section className="sm-card"><div className="sm-tag">£5 per message</div><h2>How to order</h2><ol><li>Send your child’s first name and one or two details on WhatsApp.</li><li>Pay £5 by bank transfer after ordering.</li><li>Get your voice message on WhatsApp within the hour.</li></ol></section>}
         </div>
-        <div className="sm-footer">Santa Messages · 23 December 2026</div>
+        <div className="sm-footer">Santa Messages · 23–24 December 2026</div>
       </div>
     </main>
   );
