@@ -40,6 +40,7 @@ const styles = `
 .sm-details{display:grid;gap:12px}.sm-card{padding:19px 20px}
 .sm-card ol{padding-left:19px;margin:0}.sm-card li+li{margin-top:6px}
 .sm-demo{text-align:center}.sm-demo video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:14px auto 0;border-radius:16px;background:#102b37}.sm-demo .sm-note{margin-top:9px}
+.sm-payment{text-align:center}.sm-payment .sm-cta{background:#a2323e}.sm-payment .sm-cta:hover{background:#84232e}
 .sm-footer{text-align:center;color:#625e53;letter-spacing:.08em;text-transform:uppercase;font-size:.67rem;padding-top:5px;font-weight:700}
 @media(min-width:720px){.sm{padding:45px 22px}.sm-hero{grid-template-columns:1.03fr 1fr}.sm-intro{padding:38px 35px}.sm-art svg{height:100%;object-fit:cover}.sm-details{grid-template-columns:1fr 1fr}.sm-card{padding:23px 26px}.sm-cta{width:auto;padding-inline:20px}}
 `;
@@ -105,7 +106,7 @@ export default function SantaPage() {
         </section>
         <div className="sm-details">
           <section className="sm-card"><div className="sm-tag">From the North Pole</div><h2>What Santa says</h2><p>Santa says your child’s name, mentions what they love or something they’ve been brilliant at this year, and gives them a gentle reminder to get to bed early.</p></section>
-          {orderable && <section className="sm-card"><div className="sm-tag">£5 per message</div><h2>How to order</h2><ol><li>Send your child’s first name and one or two details on WhatsApp.</li><li>Pay £5 by bank transfer after ordering.</li><li>Get your voice message on WhatsApp within the hour.</li></ol></section>}
+          {orderable && <section className="sm-card"><div className="sm-tag">£5 per message</div><h2>How to order</h2><ol><li>Send your child’s first name and one or two details on WhatsApp.</li><li>After ordering, pay £5 by bank transfer or online below.</li><li>Get your voice message on WhatsApp within the hour.</li></ol></section>}
         </div>
         {inSeason && <section className="sm-card sm-demo" aria-labelledby="santa-demo-heading">
           <div className="sm-tag">From the North Pole</div>
@@ -115,6 +116,9 @@ export default function SantaPage() {
           </video>
           <p className="sm-note">AI-generated Santa voice sample.</p>
         </section>}
+        {orderable && <div className="sm-payment">
+          <a className="sm-cta" href="https://buy.stripe.com/cNibJ1ekI1Qn6YV1cl4Rq01">Pay £5 online</a>
+        </div>}
         <div className="sm-footer">Santa Messages · 23–24 December 2026</div>
       </div>
     </main>
